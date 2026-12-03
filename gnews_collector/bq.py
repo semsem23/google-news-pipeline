@@ -8,6 +8,10 @@ from .config import BigQuerySettings
 
 log = logging.getLogger(__name__)
 
+# Raw snapshots older than this are dropped (dbt only reads the last 48h; keeps storage ~free).
+# Applies to newly created tables; existing ones: ALTER TABLE ... SET OPTIONS (partition_expiration_days=30)
+RETENTION_DAYS = 30
+
 SCHEMA = [
     bigquery.SchemaField("fetched_at", "TIMESTAMP", mode="REQUIRED"),
     bigquery.SchemaField("feed_key", "STRING", mode="REQUIRED"),
@@ -27,7 +31,7 @@ def ensure_table(client: bigquery.Client, s: BigQuerySettings) -> bigquery.Table
     ds.location = s.location
     client.create_dataset(ds, exists_ok=True)
     table = bigquery.Table(f"{s.project}.{s.raw_dataset}.{s.table}", schema=SCHEMA)
-    table.time_partitioning = bigquery.TimePartitioning(field="fetched_at", type_=bigquery.TimePartitioningType.DAY)
+    table.time_partitioning = bigquery.TimePartitioning(field="fetched_at", type_=bigquery.TimePartitioningType.DAY, expiration_ms=RETENTION_DAYS * 86_400_000)
     table.clustering_fields = ["feed_key"]
     return client.create_table(table, exists_ok=True)
 

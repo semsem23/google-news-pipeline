@@ -14,3 +14,5 @@ dagster_home/
 # credentials
 *keyfile*.json
 service-account*.json
+key.json
+*.json.key
