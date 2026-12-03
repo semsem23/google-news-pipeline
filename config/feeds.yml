@@ -1,0 +1,20 @@
+# Google News edition (language / country / edition id)
+edition:
+  hl: en-US
+  gl: US
+  ceid: "US:en"
+
+# type: top    -> front-page "Top stories"
+# type: topic  -> section feed (WORLD, NATION, BUSINESS, TECHNOLOGY, ENTERTAINMENT, SPORTS, SCIENCE, HEALTH)
+# type: search -> arbitrary query; `when:1d` limits to the last day
+feeds:
+  - {key: top_stories, type: top}
+  - {key: world, type: topic, topic: WORLD}
+  - {key: nation, type: topic, topic: NATION}
+  - {key: business, type: topic, topic: BUSINESS}
+  - {key: technology, type: topic, topic: TECHNOLOGY}
+  - {key: science, type: topic, topic: SCIENCE}
+  - {key: health, type: topic, topic: HEALTH}
+  - {key: sports, type: topic, topic: SPORTS}
+  - {key: entertainment, type: topic, topic: ENTERTAINMENT}
+  # - {key: data_engineering, type: search, q: "data engineering when:1d"}

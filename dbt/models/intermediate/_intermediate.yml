@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: int_articles
+    columns:
+      - name: article_id
+        tests: [unique, not_null]
+  - name: int_story_clusters
+    columns:
+      - name: article_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_articles')
+                field: article_id
+      - name: cluster_id
+        tests: [not_null]

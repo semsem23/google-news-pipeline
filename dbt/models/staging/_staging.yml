@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_rss_items
+    columns:
+      - name: article_id
+        tests: [not_null]
+      - name: title
+        tests: [not_null]
+      - name: feed_rank
+        tests: [not_null]

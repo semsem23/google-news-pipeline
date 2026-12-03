@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: fct_article_rankings
+    description: "All articles in the lookback window with ranking signals and a 0-100 composite score."
+    columns:
+      - name: article_id
+        tests: [unique, not_null]
+      - name: article_rank
+        tests: [unique, not_null]
+      - name: score
+        tests: [not_null]
+      - name: cluster_id
+        tests: [not_null]
+
+  - name: mart_top_stories
+    description: "Top stories: one row per story cluster, best article as representative."
+    columns:
+      - name: story_rank
+        tests: [unique, not_null]
+      - name: cluster_id
+        tests: [unique, not_null]

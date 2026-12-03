@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-news-pipeline"
+version = "0.1.0"
+description = "Hourly Google News RSS -> BigQuery -> dbt ranking pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "feedparser>=6.0.11",
+  "google-cloud-bigquery>=3.25",
+  "pyyaml>=6.0",
+  "requests>=2.32",
+]
+
+[tool.setuptools]
+packages = ["gnews_collector", "orchestration"]
+
+[tool.dagster]
+module_name = "orchestration.definitions"
+code_location_name = "google_news_pipeline"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

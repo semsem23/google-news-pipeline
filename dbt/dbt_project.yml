@@ -1,0 +1,56 @@
+name: google_news
+version: "0.1.0"
+config-version: 2
+profile: google_news
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  google_news:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  google_news:
+    source_authority:
+      +column_types:
+        authority_score: float64
+
+vars:
+  # Only articles seen in the last N hours (relative to the newest snapshot) are ranked.
+  lookback_hours: 48
+
+  # Final score = 100 * weighted sum of four 0..1 signals. Weights must sum to 1
+  # (enforced by tests/assert_weights_sum_to_one.sql).
+  weight_prominence: 0.30
+  weight_authority: 0.20
+  weight_freshness: 0.25
+  weight_repetition: 0.25
+
+  # Freshness: score halves every `freshness_half_life_hours`.
+  freshness_half_life_hours: 12
+  # Prominence: hours in the lookback window an article must stay on a feed to max out persistence.
+  persistence_cap_hours: 12
+  # Repetition: number of distinct outlets covering a story that maxes the score.
+  repetition_cap_sources: 6
+  # Authority score for outlets missing from seeds/source_authority.csv.
+  default_authority: 0.4
+
+  # Story clustering (token Jaccard similarity between headlines).
+  cluster_similarity: 0.35
+  cluster_min_shared_tokens: 3
+  cluster_window_hours: 48
+
+  # Number of stories exposed in mart_top_stories.
+  top_n: 100
+
+  # Headline stopwords (English). Extend for other editions.
+  stopwords: [the, and, for, are, but, not, you, all, any, can, had, her, was, one, our, out, has, have, how, its, new, now, say, says, said, who, why, what, when, where, will, with, this, that, from, they, their, after, over, into, about, more, than, amid, could, would, just, his, she, him, may, get, gets, "off", via, top, news, live, update, updates, report, reports]

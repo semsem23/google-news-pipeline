@@ -1,0 +1,5 @@
+-r requirements-dbt.txt
+dagster>=1.8
+dagster-dbt>=0.24
+dagster-webserver>=1.8
+protobuf>=6,<7

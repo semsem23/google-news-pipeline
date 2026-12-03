@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: source_authority
+    description: "Hand-curated authoritativeness (0..1) per outlet domain. Unlisted outlets get var default_authority."
+    columns:
+      - name: source_domain
+        tests: [unique, not_null]
+      - name: authority_score
+        tests: [not_null]
