@@ -1,0 +1,56 @@
+name: Deploy to Dagster+
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: dagster-deploy
+  cancel-in-progress: false
+
+env:
+  DAGSTER_CLOUD_URL: https://google-pipeline.eu.dagster.cloud
+  DAGSTER_CLOUD_API_TOKEN: ${{ secrets.DAGSTER_CLOUD_API_TOKEN }}
+  PYTHON_VERSION: "3.11"
+  DAGSTER_CLOUD_FILE: dagster_cloud.yaml
+  ENABLE_FAST_DEPLOYS: "true"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prerun
+        id: prerun
+        uses: dagster-io/dagster-cloud-action/actions/utils/prerun@v0.1
+
+      - uses: actions/checkout@v7
+        with:
+          path: project-repo
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # The dbt manifest must exist before definitions.py is imported (@dbt_assets reads it).
+      # `dbt parse` writes dbt/target/manifest.json without connecting to BigQuery.
+      # (Not `dagster-dbt project prepare-and-package`: it imports definitions.py first and fails.)
+      - name: Build dbt manifest
+        working-directory: project-repo
+        env:
+          GCP_PROJECT_ID: deploy-placeholder
+          DBT_PROFILES_DIR: dbt
+        run: |
+          pip install .
+          dbt parse --project-dir dbt
+          test -f dbt/target/manifest.json
+
+      - name: Build and deploy Python executable
+        uses: dagster-io/dagster-cloud-action/actions/build_deploy_python_executable@v0.1
+        with:
+          dagster_cloud_file: "$GITHUB_WORKSPACE/project-repo/${{ env.DAGSTER_CLOUD_FILE }}"
+          build_output_dir: "$GITHUB_WORKSPACE/build"
+          python_version: "${{ env.PYTHON_VERSION }}"
+          source_directory: "$GITHUB_WORKSPACE/project-repo"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
