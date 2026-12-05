@@ -1,0 +1,4 @@
+locations:
+  - location_name: google_news_pipeline
+    code_source:
+      module_name: orchestration.definitions

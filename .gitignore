@@ -16,3 +16,4 @@ dagster_home/
 service-account*.json
 key.json
 *.json.key
+.tmp_dagster_home_*/

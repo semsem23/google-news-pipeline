@@ -12,6 +12,12 @@ dependencies = [
   "google-cloud-bigquery>=3.25",
   "pyyaml>=6.0",
   "requests>=2.32",
+  # orchestration (installed by Dagster+ when it builds the code location)
+  "dagster>=1.8",
+  "dagster-dbt>=0.24",
+  "dbt-core>=1.10,<1.13",
+  "dbt-bigquery>=1.10,<1.13",
+  "protobuf>=6,<7",
 ]
 
 [tool.setuptools]
