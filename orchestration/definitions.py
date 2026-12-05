@@ -58,13 +58,13 @@ def news_dbt_assets(context: AssetExecutionContext, dbt: DbtCliResource):
 
 hourly_job = define_asset_job("hourly_news_refresh", selection=AssetSelection.all())
 
-# Created STOPPED on purpose: the GitHub Actions workflow is the default scheduler.
-# Turn this on in the Dagster UI (or set status to RUNNING) only if Dagster replaces it,
-# otherwise snapshots are collected twice an hour.
+# Dagster+ is the pipeline's orchestrator and runs this schedule from deployment on.
+# The GitHub Actions cron was removed (collect-and-transform.yml is manual-only now),
+# so there is exactly one scheduler and snapshots are collected once an hour.
 hourly_schedule = ScheduleDefinition(
     job=hourly_job,
     cron_schedule="7 * * * *",
-    default_status=DefaultScheduleStatus.STOPPED,
+    default_status=DefaultScheduleStatus.RUNNING,
 )
 
 defs = Definitions(
