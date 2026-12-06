@@ -9,5 +9,6 @@ dbt-bigquery>=1.10,<1.13
 dagster>=1.8
 dagster-dbt>=0.24
 dagster-webserver>=1.8
+dagster-cloud
 # dbt-common needs protobuf<7; newer Dagster pulls 7
 protobuf>=6,<7
