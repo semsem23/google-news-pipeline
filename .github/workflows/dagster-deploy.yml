@@ -18,7 +18,8 @@ env:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    # Pinned: on newer images (glibc 2.43) the deploy tool's bundled deps (cffi) have no wheel.
+    runs-on: ubuntu-24.04
     steps:
       - name: Prerun
         id: prerun
@@ -51,6 +52,5 @@ jobs:
           dagster_cloud_file: "$GITHUB_WORKSPACE/project-repo/${{ env.DAGSTER_CLOUD_FILE }}"
           build_output_dir: "$GITHUB_WORKSPACE/build"
           python_version: "${{ env.PYTHON_VERSION }}"
-          source_directory: "$GITHUB_WORKSPACE/project-repo"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
