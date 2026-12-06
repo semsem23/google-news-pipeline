@@ -69,7 +69,7 @@ Dagster+ (Serverless) is the **only scheduler**: job `hourly_news_refresh` runs 
 | Where | Name | Value |
 |---|---|---|
 | GitHub (repo secret) | `DAGSTER_CLOUD_API_TOKEN` | Dagster+ agent token (`gh secret set DAGSTER_CLOUD_API_TOKEN`) |
-| Dagster+ (env variable, secret) | `GCP_SA_KEY_JSON` | Full service-account JSON (BigQuery Data Editor + Job User) |
+| Dagster+ (env variable, secret) | `GCP_SA_KEY_B64` | **Base64 of the whole service-account key file** (BigQuery Data Editor + Job User). `GCP_SA_KEY_JSON` (raw JSON) also works but multi-line pastes often get mangled. Make it with `[Convert]::ToBase64String([IO.File]::ReadAllBytes("key.json")) \| Set-Clipboard` |
 | Dagster+ (env variable) | `GCP_PROJECT_ID` | Your GCP project |
 | Dagster+ (env variable, optional) | `BQ_RAW_DATASET`, `BQ_DATASET`, `BQ_LOCATION` | Default `news_raw`, `news_analytics`, `US` |
 
