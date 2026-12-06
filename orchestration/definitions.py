@@ -7,8 +7,6 @@ derives for the dbt source `raw.rss_items`, so the lineage graph connects collec
 dbt model without extra wiring.
 """
 
-import os
-import tempfile
 from pathlib import Path
 
 from dagster import (
@@ -24,19 +22,9 @@ from dagster import (
 from dagster_dbt import DbtCliResource, DbtProject, dbt_assets
 
 from gnews_collector.cli import collect
+from gnews_collector.gcp_credentials import materialize_credentials
 
-def _bootstrap_gcp_credentials() -> None:
-    """Dagster+ has no `gcloud` login: accept the service-account JSON as an env var / secret
-    (GCP_SA_KEY_JSON) and expose it as a key file, which the BigQuery client and dbt (ADC) both read."""
-    raw = os.environ.get("GCP_SA_KEY_JSON")
-    if raw and not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS"):
-        fd, path = tempfile.mkstemp(suffix=".json")
-        with os.fdopen(fd, "w") as fh:
-            fh.write(raw)
-        os.environ["GOOGLE_APPLICATION_CREDENTIALS"] = path
-
-
-_bootstrap_gcp_credentials()
+materialize_credentials()  # key from GCP_SA_KEY_B64 / GCP_SA_KEY_JSON when there is no gcloud login
 
 DBT_DIR = Path(__file__).resolve().parent.parent / "dbt"
 dbt_project = DbtProject(project_dir=DBT_DIR, profiles_dir=DBT_DIR)
