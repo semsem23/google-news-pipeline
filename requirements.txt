@@ -1,4 +1,13 @@
+# Full runtime set. Dagster+ builds its deployment from THIS file (it looks for `dagster` here),
+# and the GitHub Actions workflows install it too.
 feedparser>=6.0.11
 google-cloud-bigquery>=3.25
 pyyaml>=6.0
 requests>=2.32
+dbt-core>=1.10,<1.13
+dbt-bigquery>=1.10,<1.13
+dagster>=1.8
+dagster-dbt>=0.24
+dagster-webserver>=1.8
+# dbt-common needs protobuf<7; newer Dagster pulls 7
+protobuf>=6,<7

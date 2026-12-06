@@ -43,7 +43,7 @@ Notes on the design:
 
 ```bash
 python -m venv .venv && .venv\Scripts\activate
-pip install -r requirements-dbt.txt -r requirements-dev.txt && pip install -e . --no-deps
+pip install -r requirements-dev.txt && pip install -e . --no-deps
 cp .env.example .env            # set GCP_PROJECT_ID (and export the variables)
 gcloud auth application-default login
 
@@ -80,7 +80,7 @@ do this repeatedly, or you'll get extra snapshots (harmless but redundant).
 **Local development**
 
 ```bash
-pip install -r requirements-dagster.txt && pip install -e . --no-deps
+pip install -r requirements.txt && pip install -e . --no-deps
 dagster dev      # reads .env; set DAGSTER_HOME to persist runs
 ```
 
